@@ -7,7 +7,6 @@ import schemacrawler.schema.Table;
 import schemacrawler.tools.lint.BaseLinter;
 import schemacrawler.tools.lint.BaseLinterProvider;
 import schemacrawler.tools.lint.LintCollector;
-import schemacrawler.tools.lint.LintObjectType;
 import us.fatehi.utility.property.PropertyName;
 
 public class AdditionalLinterProvider extends BaseLinterProvider {
@@ -45,7 +44,7 @@ class AdditionalLinter extends BaseLinter {
         // JDK logging
         LOGGER.log(Level.INFO, String.format("Adding lint for table <%s>", table));
 
-        addLint(LintObjectType.table, table, getSummary(), table.getFullName());
+        addTableLint(table, getSummary(), table.getFullName());
       }
     }
   }
